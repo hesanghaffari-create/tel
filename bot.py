@@ -3,7 +3,7 @@ import requests
 
 BOT_TOKEN = "8048312753:AAGt_LlfjHewHRhFTtnRKk2HDepiwY7tTJk"
 AIRTABLE_API_KEY = "patLvKRlrFMBdvGeN.09b55852f1c8e7620327749e052c567029d26fb67ad4959b6e81d910e793985f"
-BASE_ID = "apprpyyMra6VJytpz"
+BASE_ID = "tbl1Ieaqq0nXhhUua"
 TABLE_NAME = "telegram"
 
 bot = telebot.TeleBot(BOT_TOKEN)
