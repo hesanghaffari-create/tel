@@ -8,19 +8,8 @@ TABLE_NAME = "telegram"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
-
-
-@bot.message_handler(commands=['start'])
-def send_welcome(message):
-    chat_id = message.chat.id
-    user_name = message.chat.first_name  # or message.chat.username if you prefer
-    
-    print("Received data - Username:", user_name, "Chat ID:", chat_id)  # Debug log
-
-    add_to_airtable(user_name, chat_id)
-    bot.send_message(chat_id, "Your chat ID has been saved!")
-    
 def add_to_airtable(username, chat_id):
+    print("Received data - Username:", user_name, "Chat ID:", chat_id)
     url = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE_NAME}"
     headers = {
         "Authorization": f"Bearer {AIRTABLE_API_KEY}",
@@ -30,6 +19,17 @@ def add_to_airtable(username, chat_id):
         "records": [{"fields": {"Username": username, "Chat ID": chat_id}}]
     }
     requests.post(url, json=data, headers=headers)
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    chat_id = message.chat.id
+    user_name = message.chat.first_name  # or message.chat.username if you prefer
+    
+    # print("Received data - Username:", user_name, "Chat ID:", chat_id)  # Debug log
+
+    add_to_airtable(user_name, chat_id)
+    bot.send_message(chat_id, "Your chat ID has been saved!")
+
 
 print("Bot is running...")
 bot.polling()
