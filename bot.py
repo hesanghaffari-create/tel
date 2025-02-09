@@ -22,9 +22,13 @@ def add_to_airtable(username, chat_id):
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
     chat_id = message.chat.id
-    user_name = message.chat.first_name
+    user_name = message.chat.first_name  # or message.chat.username if you prefer
+    
+    print("Received data - Username:", user_name, "Chat ID:", chat_id)  # Debug log
+
     add_to_airtable(user_name, chat_id)
     bot.send_message(chat_id, "Your chat ID has been saved!")
+
 
 print("Bot is running...")
 bot.polling()
