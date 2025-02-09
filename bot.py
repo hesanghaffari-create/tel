@@ -18,8 +18,12 @@ def add_to_airtable(username, chat_id):
         "records": [{"fields": {"Username": username, "Chat ID": chat_id}}]
     }
     print("Data being sent to Airtable:", data)
-    requests.post(url, json=data, headers=headers)
-
+ response = requests.post(url, json=data, headers=headers)
+    
+    if response.status_code == 201:
+        print("Data successfully added to Airtable")
+    else:
+        print("Error adding data:", response.status_code, response.text)
 @bot.message_handler(commands=['start'])
 def send_welcome(message):
     chat_id = message.chat.id
