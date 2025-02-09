@@ -8,15 +8,16 @@ TABLE_NAME = "telegram"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
-def add_to_airtable():
+def add_to_airtable(username, chat_id):
     url = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE_NAME}"
     headers = {
         "Authorization": f"Bearer {AIRTABLE_API_KEY}",
         "Content-Type": "application/json"
     }
     data = {
-        "records": [{"fields": {"Username": "Test User", "Chat ID": "1234567890"}}]
+        "records": [{"fields": {"Username": username, "Chat ID": chat_id}}]
     }
+    print("Data being sent to Airtable:", data)
     requests.post(url, json=data, headers=headers)
 
 @bot.message_handler(commands=['start'])
