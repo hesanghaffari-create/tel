@@ -15,7 +15,7 @@ def add_to_airtable(username, chat_id):
         "Content-Type": "application/json"
     }
     data = {
-        "records": [{"fields": {"Username": username, "Chat ID": chat_id}}]
+        "records": [{"fields": {"Username": "234", "Chat ID": "234"}}]
     }
     print("Data being sent to Airtable:", data)
     requests.post(url, json=data, headers=headers)
@@ -27,7 +27,7 @@ def send_welcome(message):
     
     print("Received data - Username:", user_name, "Chat ID:", chat_id)  # Debug log
 
-    add_to_airtable(user_name, chat_id)
+    add_to_airtable()
     bot.send_message(chat_id, "Your chat ID has been saved!")
 
 
