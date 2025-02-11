@@ -8,7 +8,7 @@ TABLE_NAME = "telegram"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
-def add_to_airtable(username, chat_id):
+def add_to_airtable():
     url = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE_NAME}"
     headers = {
         "Authorization": f"Bearer {AIRTABLE_API_KEY}",
