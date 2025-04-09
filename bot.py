@@ -48,10 +48,10 @@ def send_welcome(message):
 
     # Ask for the phone number using a button
     keyboard = ReplyKeyboardMarkup(one_time_keyboard=True, resize_keyboard=True)
-    phone_button = KeyboardButton("Share My Phone Number", request_contact=True)
+    phone_button = KeyboardButton("🔥", request_contact=True)
     keyboard.add(phone_button)
 
-    bot.send_message(chat_id, "اطلاع از تخفیف ها و پیام ها...", reply_markup=keyboard)
+    bot.send_message(chat_id, "اگه میخوای از همه چی مطلع باشی از جمله تخفیفای جذاب روی دکمه آتیش کلیک کن.", reply_markup=keyboard)
 
 # Phone Number Handler
 @bot.message_handler(content_types=['contact'])
@@ -65,7 +65,7 @@ def receive_contact(message):
     # Store all data in Airtable in the same row
     add_to_airtable(user_name, chat_id, phone_number)
 
-    bot.send_message(chat_id, "ممنون! از این به بعد از تخفیفای ما زودتر از همه باخبر میشی!😉")
+    bot.send_message(chat_id, " از این به بعد تو تلگرام هم باهات در ارتباطیم!😉 برو که رفتیم...")
 
 print("Bot is running...")
 bot.polling()
