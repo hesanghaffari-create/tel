@@ -12,7 +12,7 @@ WEBENGAGE_API_URL = "https://api.webengage.com/v1/accounts/76aa9dd/users"
 WEBENGAGE_API_TOKEN = "de7a16a0-cd6e-41a0-b101-addb865b8286"
 
 # Additional API config
-EXTRA_API_BASE_URL = "http://localhost:3000/telegram/token"
+EXTRA_API_BASE_URL = "https://itk.maynd.ir/api/telegram/token"
 EXTRA_API_BOT_TOKEN = BOT_TOKEN  # token in the API URL
 
 bot = telebot.TeleBot(BOT_TOKEN)
